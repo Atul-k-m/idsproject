@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+/* Minimal base reset - everything else uses Tailwind utilities */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ECE4DB;
+  color: #2D2A26;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F8EDEB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FEC89A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FEC5BB;
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #FEC89A #F8EDEB;
+}
+
+/* Focus ring for accessibility */
+:focus-visible {
+  outline: 2px solid #FEC89A;
+  outline-offset: 2px;
+}
