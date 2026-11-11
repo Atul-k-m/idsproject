@@ -1,1 +1,5 @@
 /data
+eval/.cache/
+__pycache__/
+lab/runs/*/capture.pcap
+lab/runs/*/capture.pcap_Flow.csv

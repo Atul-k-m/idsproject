@@ -1,0 +1,541 @@
+{
+  "multiclass": {
+    "accuracy": 0.9905,
+    "macro_f1": 0.792,
+    "weighted_f1": 0.9932,
+    "per_class": {
+      "BENIGN": {
+        "support": 681396,
+        "precision": 0.9999,
+        "recall": 0.9888,
+        "f1": 0.9943
+      },
+      "Bot": {
+        "support": 587,
+        "precision": 0.111,
+        "recall": 0.9932,
+        "f1": 0.1997
+      },
+      "DDoS": {
+        "support": 38408,
+        "precision": 0.9996,
+        "recall": 0.9991,
+        "f1": 0.9993
+      },
+      "DoS GoldenEye": {
+        "support": 3088,
+        "precision": 0.9793,
+        "recall": 0.9981,
+        "f1": 0.9886
+      },
+      "DoS Hulk": {
+        "support": 69037,
+        "precision": 0.98,
+        "recall": 0.999,
+        "f1": 0.9894
+      },
+      "DoS Slowhttptest": {
+        "support": 1650,
+        "precision": 0.9862,
+        "recall": 0.9927,
+        "f1": 0.9894
+      },
+      "DoS slowloris": {
+        "support": 1739,
+        "precision": 0.9971,
+        "recall": 0.9965,
+        "f1": 0.9968
+      },
+      "FTP-Patator": {
+        "support": 2380,
+        "precision": 1.0,
+        "recall": 0.9996,
+        "f1": 0.9998
+      },
+      "Heartbleed": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "Infiltration": {
+        "support": 11,
+        "precision": 1.0,
+        "recall": 0.6364,
+        "f1": 0.7778
+      },
+      "PortScan": {
+        "support": 47641,
+        "precision": 0.9939,
+        "recall": 0.9994,
+        "f1": 0.9967
+      },
+      "SSH-Patator": {
+        "support": 1769,
+        "precision": 1.0,
+        "recall": 0.9989,
+        "f1": 0.9994
+      },
+      "Web Attack - Brute Force": {
+        "support": 452,
+        "precision": 0.4683,
+        "recall": 0.5553,
+        "f1": 0.5081
+      },
+      "Web Attack - Sql Injection": {
+        "support": 6,
+        "precision": 0.1765,
+        "recall": 0.5,
+        "f1": 0.2609
+      },
+      "Web Attack - XSS": {
+        "support": 196,
+        "precision": 0.1027,
+        "recall": 0.7092,
+        "f1": 0.1794
+      }
+    }
+  },
+  "rf_binary": {
+    "attack_flows": 166967,
+    "benign_flows": 681396,
+    "detection_rate": 0.9995,
+    "false_positive_rate": 0.0112,
+    "false_positives": 7653,
+    "per_label": {
+      "BENIGN": {
+        "flows": 681396,
+        "flagged": 7653,
+        "rate": 0.0112
+      },
+      "Bot": {
+        "flows": 587,
+        "flagged": 583,
+        "rate": 0.9932
+      },
+      "DDoS": {
+        "flows": 38408,
+        "flagged": 38374,
+        "rate": 0.9991
+      },
+      "DoS GoldenEye": {
+        "flows": 3088,
+        "flagged": 3086,
+        "rate": 0.9994
+      },
+      "DoS Hulk": {
+        "flows": 69037,
+        "flagged": 69014,
+        "rate": 0.9997
+      },
+      "DoS Slowhttptest": {
+        "flows": 1650,
+        "flagged": 1644,
+        "rate": 0.9964
+      },
+      "DoS slowloris": {
+        "flows": 1739,
+        "flagged": 1735,
+        "rate": 0.9977
+      },
+      "FTP-Patator": {
+        "flows": 2380,
+        "flagged": 2380,
+        "rate": 1.0
+      },
+      "Heartbleed": {
+        "flows": 3,
+        "flagged": 3,
+        "rate": 1.0
+      },
+      "Infiltration": {
+        "flows": 11,
+        "flagged": 7,
+        "rate": 0.6364
+      },
+      "PortScan": {
+        "flows": 47641,
+        "flagged": 47638,
+        "rate": 0.9999
+      },
+      "SSH-Patator": {
+        "flows": 1769,
+        "flagged": 1767,
+        "rate": 0.9989
+      },
+      "Web Attack - Brute Force": {
+        "flows": 452,
+        "flagged": 447,
+        "rate": 0.9889
+      },
+      "Web Attack - Sql Injection": {
+        "flows": 6,
+        "flagged": 4,
+        "rate": 0.6667
+      },
+      "Web Attack - XSS": {
+        "flows": 196,
+        "flagged": 194,
+        "rate": 0.9898
+      }
+    }
+  },
+  "hybrid_binary": {
+    "attack_flows": 166967,
+    "benign_flows": 681396,
+    "detection_rate": 0.9995,
+    "false_positive_rate": 0.0114,
+    "false_positives": 7734,
+    "per_label": {
+      "BENIGN": {
+        "flows": 681396,
+        "flagged": 7734,
+        "rate": 0.0114
+      },
+      "Bot": {
+        "flows": 587,
+        "flagged": 583,
+        "rate": 0.9932
+      },
+      "DDoS": {
+        "flows": 38408,
+        "flagged": 38374,
+        "rate": 0.9991
+      },
+      "DoS GoldenEye": {
+        "flows": 3088,
+        "flagged": 3087,
+        "rate": 0.9997
+      },
+      "DoS Hulk": {
+        "flows": 69037,
+        "flagged": 69014,
+        "rate": 0.9997
+      },
+      "DoS Slowhttptest": {
+        "flows": 1650,
+        "flagged": 1644,
+        "rate": 0.9964
+      },
+      "DoS slowloris": {
+        "flows": 1739,
+        "flagged": 1736,
+        "rate": 0.9983
+      },
+      "FTP-Patator": {
+        "flows": 2380,
+        "flagged": 2380,
+        "rate": 1.0
+      },
+      "Heartbleed": {
+        "flows": 3,
+        "flagged": 3,
+        "rate": 1.0
+      },
+      "Infiltration": {
+        "flows": 11,
+        "flagged": 8,
+        "rate": 0.7273
+      },
+      "PortScan": {
+        "flows": 47641,
+        "flagged": 47638,
+        "rate": 0.9999
+      },
+      "SSH-Patator": {
+        "flows": 1769,
+        "flagged": 1767,
+        "rate": 0.9989
+      },
+      "Web Attack - Brute Force": {
+        "flows": 452,
+        "flagged": 447,
+        "rate": 0.9889
+      },
+      "Web Attack - Sql Injection": {
+        "flows": 6,
+        "flagged": 4,
+        "rate": 0.6667
+      },
+      "Web Attack - XSS": {
+        "flows": 196,
+        "flagged": 194,
+        "rate": 0.9898
+      }
+    }
+  },
+  "zero_day_overrides": 0,
+  "split": "random stratified 70/30 (seed 42)",
+  "train_rows": 1979513,
+  "test_rows": 848363,
+  "test_rows_with_exact_duplicate_in_train": 117434,
+  "test_duplicate_share": 0.1384,
+  "test_rows_not_in_train": {
+    "multiclass": {
+      "accuracy": 0.9901,
+      "macro_f1": 0.7922,
+      "weighted_f1": 0.9933,
+      "per_class": {
+        "BENIGN": {
+          "support": 609823,
+          "precision": 0.9999,
+          "recall": 0.9889,
+          "f1": 0.9943
+        },
+        "Bot": {
+          "support": 584,
+          "precision": 0.1126,
+          "recall": 0.9932,
+          "f1": 0.2023
+        },
+        "DDoS": {
+          "support": 38401,
+          "precision": 0.9996,
+          "recall": 0.9992,
+          "f1": 0.9994
+        },
+        "DoS GoldenEye": {
+          "support": 3081,
+          "precision": 0.9799,
+          "recall": 0.9981,
+          "f1": 0.9889
+        },
+        "DoS Hulk": {
+          "support": 51530,
+          "precision": 0.9847,
+          "recall": 0.9987,
+          "f1": 0.9917
+        },
+        "DoS Slowhttptest": {
+          "support": 1557,
+          "precision": 0.986,
+          "recall": 0.9923,
+          "f1": 0.9891
+        },
+        "DoS slowloris": {
+          "support": 1595,
+          "precision": 0.9969,
+          "recall": 0.9969,
+          "f1": 0.9969
+        },
+        "FTP-Patator": {
+          "support": 1699,
+          "precision": 1.0,
+          "recall": 0.9994,
+          "f1": 0.9997
+        },
+        "Heartbleed": {
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "Infiltration": {
+          "support": 11,
+          "precision": 1.0,
+          "recall": 0.6364,
+          "f1": 0.7778
+        },
+        "PortScan": {
+          "support": 21068,
+          "precision": 0.9925,
+          "recall": 0.9987,
+          "f1": 0.9956
+        },
+        "SSH-Patator": {
+          "support": 938,
+          "precision": 1.0,
+          "recall": 0.9979,
+          "f1": 0.9989
+        },
+        "Web Attack - Brute Force": {
+          "support": 437,
+          "precision": 0.454,
+          "recall": 0.5423,
+          "f1": 0.4943
+        },
+        "Web Attack - Sql Injection": {
+          "support": 6,
+          "precision": 0.1875,
+          "recall": 0.5,
+          "f1": 0.2727
+        },
+        "Web Attack - XSS": {
+          "support": 196,
+          "precision": 0.1042,
+          "recall": 0.7092,
+          "f1": 0.1817
+        }
+      }
+    },
+    "rf_binary": {
+      "attack_flows": 121106,
+      "benign_flows": 609823,
+      "detection_rate": 0.9993,
+      "false_positive_rate": 0.0111,
+      "false_positives": 6795,
+      "per_label": {
+        "BENIGN": {
+          "flows": 609823,
+          "flagged": 6795,
+          "rate": 0.0111
+        },
+        "Bot": {
+          "flows": 584,
+          "flagged": 580,
+          "rate": 0.9932
+        },
+        "DDoS": {
+          "flows": 38401,
+          "flagged": 38370,
+          "rate": 0.9992
+        },
+        "DoS GoldenEye": {
+          "flows": 3081,
+          "flagged": 3079,
+          "rate": 0.9994
+        },
+        "DoS Hulk": {
+          "flows": 51530,
+          "flagged": 51507,
+          "rate": 0.9996
+        },
+        "DoS Slowhttptest": {
+          "flows": 1557,
+          "flagged": 1551,
+          "rate": 0.9961
+        },
+        "DoS slowloris": {
+          "flows": 1595,
+          "flagged": 1592,
+          "rate": 0.9981
+        },
+        "FTP-Patator": {
+          "flows": 1699,
+          "flagged": 1699,
+          "rate": 1.0
+        },
+        "Heartbleed": {
+          "flows": 3,
+          "flagged": 3,
+          "rate": 1.0
+        },
+        "Infiltration": {
+          "flows": 11,
+          "flagged": 7,
+          "rate": 0.6364
+        },
+        "PortScan": {
+          "flows": 21068,
+          "flagged": 21065,
+          "rate": 0.9999
+        },
+        "SSH-Patator": {
+          "flows": 938,
+          "flagged": 936,
+          "rate": 0.9979
+        },
+        "Web Attack - Brute Force": {
+          "flows": 437,
+          "flagged": 432,
+          "rate": 0.9886
+        },
+        "Web Attack - Sql Injection": {
+          "flows": 6,
+          "flagged": 4,
+          "rate": 0.6667
+        },
+        "Web Attack - XSS": {
+          "flows": 196,
+          "flagged": 194,
+          "rate": 0.9898
+        }
+      }
+    },
+    "hybrid_binary": {
+      "attack_flows": 121106,
+      "benign_flows": 609823,
+      "detection_rate": 0.9993,
+      "false_positive_rate": 0.0113,
+      "false_positives": 6876,
+      "per_label": {
+        "BENIGN": {
+          "flows": 609823,
+          "flagged": 6876,
+          "rate": 0.0113
+        },
+        "Bot": {
+          "flows": 584,
+          "flagged": 580,
+          "rate": 0.9932
+        },
+        "DDoS": {
+          "flows": 38401,
+          "flagged": 38370,
+          "rate": 0.9992
+        },
+        "DoS GoldenEye": {
+          "flows": 3081,
+          "flagged": 3080,
+          "rate": 0.9997
+        },
+        "DoS Hulk": {
+          "flows": 51530,
+          "flagged": 51507,
+          "rate": 0.9996
+        },
+        "DoS Slowhttptest": {
+          "flows": 1557,
+          "flagged": 1551,
+          "rate": 0.9961
+        },
+        "DoS slowloris": {
+          "flows": 1595,
+          "flagged": 1593,
+          "rate": 0.9987
+        },
+        "FTP-Patator": {
+          "flows": 1699,
+          "flagged": 1699,
+          "rate": 1.0
+        },
+        "Heartbleed": {
+          "flows": 3,
+          "flagged": 3,
+          "rate": 1.0
+        },
+        "Infiltration": {
+          "flows": 11,
+          "flagged": 8,
+          "rate": 0.7273
+        },
+        "PortScan": {
+          "flows": 21068,
+          "flagged": 21065,
+          "rate": 0.9999
+        },
+        "SSH-Patator": {
+          "flows": 938,
+          "flagged": 936,
+          "rate": 0.9979
+        },
+        "Web Attack - Brute Force": {
+          "flows": 437,
+          "flagged": 432,
+          "rate": 0.9886
+        },
+        "Web Attack - Sql Injection": {
+          "flows": 6,
+          "flagged": 4,
+          "rate": 0.6667
+        },
+        "Web Attack - XSS": {
+          "flows": 196,
+          "flagged": 194,
+          "rate": 0.9898
+        }
+      }
+    },
+    "zero_day_overrides": 0
+  }
+}

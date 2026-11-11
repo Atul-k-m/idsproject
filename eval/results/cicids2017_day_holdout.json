@@ -1,0 +1,398 @@
+{
+  "split": "leave-one-day-out (train on 4 days, test on the 5th)",
+  "days": {
+    "Monday": {
+      "train_rows": 2298395,
+      "test_rows": 529481,
+      "test_labels_seen_in_training": [
+        "BENIGN"
+      ],
+      "test_labels_unseen_in_training": [],
+      "rf_binary": {
+        "attack_flows": 0,
+        "benign_flows": 529481,
+        "detection_rate": null,
+        "false_positive_rate": 0.0097,
+        "false_positives": 5120,
+        "per_label": {
+          "BENIGN": {
+            "flows": 529481,
+            "flagged": 5120,
+            "rate": 0.0097
+          }
+        }
+      },
+      "hybrid_binary": {
+        "attack_flows": 0,
+        "benign_flows": 529481,
+        "detection_rate": null,
+        "false_positive_rate": 0.0098,
+        "false_positives": 5180,
+        "per_label": {
+          "BENIGN": {
+            "flows": 529481,
+            "flagged": 5180,
+            "rate": 0.0098
+          }
+        }
+      },
+      "zero_day_overrides": 0,
+      "rf_predicted_label_counts": {
+        "BENIGN": 524361,
+        "Bot": 3487,
+        "DoS Hulk": 1010,
+        "Web Attack - XSS": 389,
+        "Web Attack - Brute Force": 148,
+        "DoS GoldenEye": 41,
+        "DoS Slowhttptest": 34,
+        "DDoS": 9,
+        "FTP-Patator": 1,
+        "DoS slowloris": 1
+      }
+    },
+    "Tuesday": {
+      "train_rows": 2382231,
+      "test_rows": 445645,
+      "test_labels_seen_in_training": [
+        "BENIGN"
+      ],
+      "test_labels_unseen_in_training": [
+        "FTP-Patator",
+        "SSH-Patator"
+      ],
+      "rf_binary": {
+        "attack_flows": 13832,
+        "benign_flows": 431813,
+        "detection_rate": 0.1156,
+        "false_positive_rate": 0.0115,
+        "false_positives": 4983,
+        "per_label": {
+          "BENIGN": {
+            "flows": 431813,
+            "flagged": 4983,
+            "rate": 0.0115
+          },
+          "FTP-Patator": {
+            "flows": 7935,
+            "flagged": 9,
+            "rate": 0.0011
+          },
+          "SSH-Patator": {
+            "flows": 5897,
+            "flagged": 1590,
+            "rate": 0.2696
+          }
+        }
+      },
+      "hybrid_binary": {
+        "attack_flows": 13832,
+        "benign_flows": 431813,
+        "detection_rate": 0.1156,
+        "false_positive_rate": 0.0116,
+        "false_positives": 5016,
+        "per_label": {
+          "BENIGN": {
+            "flows": 431813,
+            "flagged": 5016,
+            "rate": 0.0116
+          },
+          "FTP-Patator": {
+            "flows": 7935,
+            "flagged": 9,
+            "rate": 0.0011
+          },
+          "SSH-Patator": {
+            "flows": 5897,
+            "flagged": 1590,
+            "rate": 0.2696
+          }
+        }
+      },
+      "zero_day_overrides": 0,
+      "rf_predicted_label_counts": {
+        "BENIGN": 439063,
+        "DoS Hulk": 4327,
+        "Web Attack - Sql Injection": 897,
+        "Web Attack - Brute Force": 874,
+        "Web Attack - XSS": 420,
+        "DoS Slowhttptest": 44,
+        "DoS GoldenEye": 14,
+        "DoS slowloris": 6
+      }
+    },
+    "Wednesday": {
+      "train_rows": 2136470,
+      "test_rows": 691406,
+      "test_labels_seen_in_training": [
+        "BENIGN"
+      ],
+      "test_labels_unseen_in_training": [
+        "DoS GoldenEye",
+        "DoS Hulk",
+        "DoS Slowhttptest",
+        "DoS slowloris",
+        "Heartbleed"
+      ],
+      "rf_binary": {
+        "attack_flows": 251723,
+        "benign_flows": 439683,
+        "detection_rate": 0.006,
+        "false_positive_rate": 0.0095,
+        "false_positives": 4168,
+        "per_label": {
+          "BENIGN": {
+            "flows": 439683,
+            "flagged": 4168,
+            "rate": 0.0095
+          },
+          "DoS GoldenEye": {
+            "flows": 10293,
+            "flagged": 30,
+            "rate": 0.0029
+          },
+          "DoS Hulk": {
+            "flows": 230124,
+            "flagged": 1468,
+            "rate": 0.0064
+          },
+          "DoS Slowhttptest": {
+            "flows": 5499,
+            "flagged": 2,
+            "rate": 0.0004
+          },
+          "DoS slowloris": {
+            "flows": 5796,
+            "flagged": 3,
+            "rate": 0.0005
+          },
+          "Heartbleed": {
+            "flows": 11,
+            "flagged": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "hybrid_binary": {
+        "attack_flows": 251723,
+        "benign_flows": 439683,
+        "detection_rate": 0.0067,
+        "false_positive_rate": 0.0095,
+        "false_positives": 4168,
+        "per_label": {
+          "BENIGN": {
+            "flows": 439683,
+            "flagged": 4168,
+            "rate": 0.0095
+          },
+          "DoS GoldenEye": {
+            "flows": 10293,
+            "flagged": 30,
+            "rate": 0.0029
+          },
+          "DoS Hulk": {
+            "flows": 230124,
+            "flagged": 1642,
+            "rate": 0.0071
+          },
+          "DoS Slowhttptest": {
+            "flows": 5499,
+            "flagged": 2,
+            "rate": 0.0004
+          },
+          "DoS slowloris": {
+            "flows": 5796,
+            "flagged": 3,
+            "rate": 0.0005
+          },
+          "Heartbleed": {
+            "flows": 11,
+            "flagged": 0,
+            "rate": 0.0
+          }
+        }
+      },
+      "zero_day_overrides": 0,
+      "rf_predicted_label_counts": {
+        "BENIGN": 685735,
+        "Bot": 3642,
+        "PortScan": 1427,
+        "Web Attack - XSS": 518,
+        "DDoS": 43,
+        "Web Attack - Sql Injection": 31,
+        "Web Attack - Brute Force": 10
+      }
+    },
+    "Thursday": {
+      "train_rows": 2369250,
+      "test_rows": 458626,
+      "test_labels_seen_in_training": [
+        "BENIGN"
+      ],
+      "test_labels_unseen_in_training": [
+        "Infiltration",
+        "Web Attack - Brute Force",
+        "Web Attack - Sql Injection",
+        "Web Attack - XSS"
+      ],
+      "rf_binary": {
+        "attack_flows": 2216,
+        "benign_flows": 456410,
+        "detection_rate": 0.0108,
+        "false_positive_rate": 0.014,
+        "false_positives": 6370,
+        "per_label": {
+          "BENIGN": {
+            "flows": 456410,
+            "flagged": 6370,
+            "rate": 0.014
+          },
+          "Infiltration": {
+            "flows": 36,
+            "flagged": 0,
+            "rate": 0.0
+          },
+          "Web Attack - Brute Force": {
+            "flows": 1507,
+            "flagged": 1,
+            "rate": 0.0007
+          },
+          "Web Attack - Sql Injection": {
+            "flows": 21,
+            "flagged": 3,
+            "rate": 0.1429
+          },
+          "Web Attack - XSS": {
+            "flows": 652,
+            "flagged": 20,
+            "rate": 0.0307
+          }
+        }
+      },
+      "hybrid_binary": {
+        "attack_flows": 2216,
+        "benign_flows": 456410,
+        "detection_rate": 0.0108,
+        "false_positive_rate": 0.0142,
+        "false_positives": 6463,
+        "per_label": {
+          "BENIGN": {
+            "flows": 456410,
+            "flagged": 6463,
+            "rate": 0.0142
+          },
+          "Infiltration": {
+            "flows": 36,
+            "flagged": 0,
+            "rate": 0.0
+          },
+          "Web Attack - Brute Force": {
+            "flows": 1507,
+            "flagged": 1,
+            "rate": 0.0007
+          },
+          "Web Attack - Sql Injection": {
+            "flows": 21,
+            "flagged": 3,
+            "rate": 0.1429
+          },
+          "Web Attack - XSS": {
+            "flows": 652,
+            "flagged": 20,
+            "rate": 0.0307
+          }
+        }
+      },
+      "zero_day_overrides": 0,
+      "rf_predicted_label_counts": {
+        "BENIGN": 452232,
+        "Bot": 4339,
+        "PortScan": 1249,
+        "DoS Hulk": 760,
+        "DoS GoldenEye": 19,
+        "DoS Slowhttptest": 16,
+        "DDoS": 10,
+        "DoS slowloris": 1
+      }
+    },
+    "Friday": {
+      "train_rows": 2125158,
+      "test_rows": 702718,
+      "test_labels_seen_in_training": [
+        "BENIGN"
+      ],
+      "test_labels_unseen_in_training": [
+        "Bot",
+        "DDoS",
+        "PortScan"
+      ],
+      "rf_binary": {
+        "attack_flows": 288785,
+        "benign_flows": 413933,
+        "detection_rate": 0.0752,
+        "false_positive_rate": 0.0048,
+        "false_positives": 1981,
+        "per_label": {
+          "BENIGN": {
+            "flows": 413933,
+            "flagged": 1981,
+            "rate": 0.0048
+          },
+          "Bot": {
+            "flows": 1956,
+            "flagged": 0,
+            "rate": 0.0
+          },
+          "DDoS": {
+            "flows": 128025,
+            "flagged": 21604,
+            "rate": 0.1687
+          },
+          "PortScan": {
+            "flows": 158804,
+            "flagged": 124,
+            "rate": 0.0008
+          }
+        }
+      },
+      "hybrid_binary": {
+        "attack_flows": 288785,
+        "benign_flows": 413933,
+        "detection_rate": 0.1708,
+        "false_positive_rate": 0.0049,
+        "false_positives": 2011,
+        "per_label": {
+          "BENIGN": {
+            "flows": 413933,
+            "flagged": 2011,
+            "rate": 0.0049
+          },
+          "Bot": {
+            "flows": 1956,
+            "flagged": 0,
+            "rate": 0.0
+          },
+          "DDoS": {
+            "flows": 128025,
+            "flagged": 49212,
+            "rate": 0.3844
+          },
+          "PortScan": {
+            "flows": 158804,
+            "flagged": 124,
+            "rate": 0.0008
+          }
+        }
+      },
+      "zero_day_overrides": 0,
+      "rf_predicted_label_counts": {
+        "BENIGN": 679009,
+        "DoS Hulk": 23155,
+        "Web Attack - XSS": 377,
+        "Web Attack - Brute Force": 111,
+        "DoS GoldenEye": 44,
+        "DoS Slowhttptest": 18,
+        "Web Attack - Sql Injection": 4
+      }
+    }
+  }
+}
