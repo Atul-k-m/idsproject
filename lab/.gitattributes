@@ -4,3 +4,6 @@
 *.conf     text eol=lf
 *.txt      text eol=lf
 Dockerfile text eol=lf
+sensor/cfm text eol=lf
+*.yml      text eol=lf
+*.pcap     binary
