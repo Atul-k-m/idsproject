@@ -1,0 +1,5 @@
+#!/bin/sh
+# cfm <pcap file or dir> <output dir>  ->  <output dir>/<pcap name>_Flow.csv
+# Offline mode of the Java CICFlowMeter (flow timeout 120 s, activity timeout 5 s).
+exec java -Duser.timezone=UTC -Djava.library.path=/opt/cicflowmeter/native \
+     -cp /opt/cicflowmeter/cicflowmeter.jar cic.cs.unb.ca.ifm.Cmd "$@"

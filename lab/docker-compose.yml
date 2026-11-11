@@ -1,0 +1,97 @@
+# Sentinel IDS network lab
+#
+# Four hosts on one isolated bridge (172.28.0.0/24):
+#   victim    172.28.0.10  sshd, vsftpd, apache2, dnsmasq
+#   client    172.28.0.20  generates benign traffic to the victim
+#   attacker  172.28.0.66  nmap, hping3, slowhttptest, hydra, arpspoof, DNS-tunnel server
+#   sensor    172.28.0.5   tcpdump + CICFlowMeter; ships flows to the Sentinel backend
+#
+# The lab bridge is `internal: true`, so attack traffic cannot leave the lab.
+# The sensor has a second NIC on `mgmt` to reach the backend on the host.
+#
+# A Linux bridge only forwards unicast to the destination port, so the sensor
+# would not see attacker->victim packets. `hubmode` sets the bridge's MAC
+# ageing time to 0, which makes it flood every frame to every port (hub mode),
+# the container equivalent of a SPAN port.
+#
+# Usage: python lab/run_lab.py        (builds, runs every scenario, evaluates)
+
+name: sentinel-lab
+
+networks:
+  lab:
+    driver: bridge
+    internal: true
+    driver_opts:
+      com.docker.network.bridge.name: br-sentinel
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+  mgmt:
+    driver: bridge
+
+services:
+  hubmode:
+    build: ./sensor
+    image: sentinel-lab/sensor:latest
+    network_mode: host
+    cap_add: [NET_ADMIN]
+    entrypoint: ["/opt/sensor/hubmode.sh", "br-sentinel"]
+    restart: "no"
+    depends_on:
+      - victim   # makes sure the lab bridge exists first
+
+  victim:
+    build: ./victim
+    image: sentinel-lab/victim:latest
+    hostname: victim
+    networks:
+      lab:
+        ipv4_address: 172.28.0.10
+
+  client:
+    build: ./client
+    image: sentinel-lab/client:latest
+    hostname: client
+    networks:
+      lab:
+        ipv4_address: 172.28.0.20
+    environment:
+      VICTIM: 172.28.0.10
+    depends_on:
+      - victim
+
+  attacker:
+    build: ./attacker
+    image: sentinel-lab/attacker:latest
+    hostname: attacker
+    cap_add: [NET_ADMIN, NET_RAW]
+    networks:
+      lab:
+        ipv4_address: 172.28.0.66
+    environment:
+      VICTIM: 172.28.0.10
+      CLIENT: 172.28.0.20
+    volumes:
+      - ./runs:/runs
+
+  sensor:
+    build: ./sensor
+    image: sentinel-lab/sensor:latest
+    hostname: sensor
+    cap_add: [NET_ADMIN, NET_RAW]
+    networks:
+      lab:
+        ipv4_address: 172.28.0.5
+      mgmt: {}
+    environment:
+      LAB_IP: 172.28.0.5
+      INGEST_URL: ${SENTINEL_INGEST_URL:-http://host.docker.internal:5001/api/sensor/ingest}
+      SEGMENT_SECONDS: "15"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./runs:/runs
+    depends_on:
+      hubmode:
+        condition: service_completed_successfully
