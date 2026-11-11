@@ -26,7 +26,7 @@ type Decision = "BLOCK" | "FLAG" | "ALLOW";
 type ActiveTab = "console" | "website" | "lab";
 
 interface AttackDef { id: string; name: string; desc: string; severity: Severity }
-interface CategoryDef { name: string; icon: React.ElementType; attacks: AttackDef[] }
+interface CategoryDef { name: string; icon: React.ElementType; attacks: AttackDef[]; note?: string }
 interface RunningAttack { id: string; type: string; started: string }
 interface LogEntry {
     timestamp: string; src_ip: string; method: string; path: string;
@@ -38,12 +38,14 @@ interface LogEntry {
 
 const ATTACK_CATEGORIES: CategoryDef[] = [
     {
-        name: "Network", icon: Server, attacks: [
-            { id: "DDOS_VOL", name: "DDoS Volumetric", desc: "High-volume traffic flood", severity: "critical" },
-            { id: "SYN_FLOOD", name: "SYN Flood", desc: "Half-open connection saturation", severity: "critical" },
-            { id: "IP_SPOOF", name: "IP Spoofing", desc: "Forged source IP packets", severity: "high" },
-            { id: "ARP_SPOOF", name: "ARP Spoofing", desc: "LAN ARP cache poisoning", severity: "high" },
-            { id: "MITM", name: "MITM", desc: "Intercept encrypted traffic", severity: "high" },
+        name: "Network (HTTP)", icon: Server,
+        note: "These are HTTP requests to the victim app, labelled with the attack name. Real SYN floods, ARP poisoning and DNS tunnels run in the Network Lab tab.",
+        attacks: [
+            { id: "DDOS_VOL", name: "HTTP GET Flood", desc: "Burst of HTTP GETs through the proxy", severity: "critical" },
+            { id: "SYN_FLOOD", name: "SYN Flood (HTTP stand-in)", desc: "HTTP GETs only, no raw SYNs", severity: "critical" },
+            { id: "IP_SPOOF", name: "IP Spoofing (HTTP stand-in)", desc: "HTTP GETs only, no forged IP headers", severity: "high" },
+            { id: "ARP_SPOOF", name: "ARP Spoofing (HTTP stand-in)", desc: "JSON POST only, no ARP frames", severity: "high" },
+            { id: "MITM", name: "MITM (HTTP stand-in)", desc: "JSON POST only, nothing is intercepted", severity: "high" },
         ]
     },
     {
@@ -70,7 +72,7 @@ const ATTACK_CATEGORIES: CategoryDef[] = [
             { id: "C2_BEACON", name: "C2 Beacon", desc: "Command-and-control check-in", severity: "critical" },
             { id: "RANSOM", name: "Ransomware", desc: "File encryption + C2 check-in", severity: "critical" },
             { id: "FILELESS", name: "Fileless Malware", desc: "In-memory shellcode injection", severity: "critical" },
-            { id: "DNS_TUNNEL", name: "DNS Tunneling", desc: "Exfil data via DNS subdomains", severity: "high" },
+            { id: "DNS_TUNNEL", name: "DNS Tunneling (HTTP stand-in)", desc: "JSON POST only; real DNS tunnel: Network Lab", severity: "high" },
         ]
     },
 ];
@@ -363,6 +365,7 @@ export default function CyberRange() {
                                     </button>
                                     {open && (
                                         <div className="border-t-2 border-black divide-y-2 divide-black">
+                                            {cat.note && <p className="px-4 py-2 text-xs font-bold bg-yellow-100 text-black">{cat.note}</p>}
                                             {cat.attacks.map(atk => {
                                                 const isRunning = running.some(r => r.type === atk.id);
                                                 const isLaunching = launchingId === atk.id;

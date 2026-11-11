@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { Shield, Target, Beaker, Activity, BarChart3, Wifi, Home as HomeIcon } from 'lucide-react';
+import { Shield, Target, Beaker, Activity, BarChart3, Wifi, Network, Home as HomeIcon } from 'lucide-react';
 import { grift } from './fonts';
 
 import CyberRange from './components/CyberRange';
@@ -15,13 +15,15 @@ import WebsiteChecker from './components/WebsiteChecker';
 import QuickTestButtons from './components/QuickTestButtons';
 import HomePage from './components/Home';
 import ManualTestPage from './components/ManualTestPage';
+import NetworkLab from './components/NetworkLab';
 
 // Types
-type ViewMode = 'home' | 'cyber-range' | 'manual' | 'suite' | 'analytics' | 'metrics';
+type ViewMode = 'home' | 'cyber-range' | 'network-lab' | 'manual' | 'suite' | 'analytics' | 'metrics';
 
 const tabs = [
   { id: 'home' as ViewMode, name: 'Home', icon: HomeIcon },
   { id: 'cyber-range' as ViewMode, name: 'Cyber Range', icon: Target },
+  { id: 'network-lab' as ViewMode, name: 'Network Lab', icon: Network },
   { id: 'manual' as ViewMode, name: 'Manual Test', icon: Beaker },
   { id: 'suite' as ViewMode, name: 'Validation', icon: Activity },
   { id: 'analytics' as ViewMode, name: 'Research Analytics', icon: BarChart3 },
@@ -164,6 +166,8 @@ export default function Home() {
         {viewMode === 'home' && <HomePage />}
 
         {viewMode === 'cyber-range' && <CyberRange />}
+
+        {viewMode === 'network-lab' && <NetworkLab />}
 
         {viewMode === 'manual' && <ManualTestPage />}
 
