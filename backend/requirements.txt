@@ -9,3 +9,5 @@ matplotlib
 seaborn
 requests
 imbalanced-learn
+pyarrow
+pytest

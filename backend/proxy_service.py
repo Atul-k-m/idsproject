@@ -132,6 +132,14 @@ _logs_lock        = threading.Lock()
 app = Flask(__name__)
 CORS(app, origins="*", supports_credentials=False)
 
+# Network-lab sensor ingest + live detections (/api/sensor/*). Optional: the
+# reverse proxy keeps working if the flow models or pandas are unavailable.
+try:
+    from sensor_api import sensor_bp
+    app.register_blueprint(sensor_bp)
+except Exception as _sensor_exc:
+    print(f"[PROXY] sensor API disabled: {_sensor_exc}", flush=True)
+
 
 @app.after_request
 def _add_cors(resp: Response) -> Response:
